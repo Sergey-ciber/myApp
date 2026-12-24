@@ -834,11 +834,20 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
     )
   }
 
+  // Переход на вкладку со списком: загружаем игры с сервера, чтобы
+  // показывался актуальный список без ручного обновления страницы.
+  const switchToList = (nextView) => {
+    setError('')
+    setMessage('')
+    setView(nextView)
+    if (onReload) onReload()
+  }
+
   const renderTabs = () => (
     <div className="assoc-tabs">
-      <button type="button" className={`assoc-tab ${view === 'all' ? 'active' : ''}`} onClick={() => { setError(''); setMessage(''); setView('all') }}>Все игры</button>
+      <button type="button" className={`assoc-tab ${view === 'all' ? 'active' : ''}`} onClick={() => switchToList('all')}>Все игры</button>
       <button type="button" className={`assoc-tab ${view === 'create' ? 'active' : ''}`} onClick={startCreate}>Создать игру</button>
-      <button type="button" className={`assoc-tab ${view === 'mine' ? 'active' : ''}`} onClick={() => { setError(''); setMessage(''); setView('mine') }}>Мои игры</button>
+      <button type="button" className={`assoc-tab ${view === 'mine' ? 'active' : ''}`} onClick={() => switchToList('mine')}>Мои игры</button>
       <button type="button" className={`assoc-tab ${view === 'registered' ? 'active' : ''}`} onClick={() => { setError(''); setMessage(''); setView('registered') }}>Зарегистрирован на игры</button>
     </div>
   )
