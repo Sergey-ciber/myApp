@@ -713,7 +713,8 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
         })),
       }
       const saved = editingId ? await updateGame(editingId, payload) : await createGame(payload)
-      setMessage('Игра сохранена')
+      // Показываем только всплывающее уведомление, без строки alert-success.
+      setMessage('')
       setToast({ type: 'success', text: 'Игра успешно сохранена' })
       await onReload()
       applyGame(saved)
