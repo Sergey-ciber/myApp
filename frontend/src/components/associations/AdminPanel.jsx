@@ -728,7 +728,8 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
     await deleteGame(deleting.id)
     if (editingId === deleting.id) resetForm()
     setDeleting(null)
-    setMessage('Игра удалена')
+    // Показываем только всплывающее уведомление, без строки alert-success.
+    setMessage('')
     setToast({ type: 'success', text: 'Игра удалена' })
     await onReload()
   }
