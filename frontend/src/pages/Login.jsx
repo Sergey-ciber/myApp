@@ -13,6 +13,14 @@ export default function Login() {
 
   const submit = async (e) => {
     e.preventDefault()
+    if (!username.trim()) {
+      setError('Укажите логин')
+      return
+    }
+    if (!password) {
+      setError('Укажите пароль')
+      return
+    }
     setLoading(true)
     setError('')
     try {

@@ -31,7 +31,12 @@ api.interceptors.response.use(
 )
 
 export function apiMessage(error) {
-  return error.response?.data?.message || error.message || 'Произошла ошибка'
+  if (error?.response?.data?.message) return error.response.data.message
+  // Сообщения axios по умолчанию английские — переводим типовые сетевые сбои.
+  if (error?.code === 'ECONNABORTED') return 'Сервер не ответил вовремя. Попробуйте ещё раз'
+  if (error?.message === 'Network Error') return 'Нет соединения с сервером'
+  if (!error?.response) return 'Не удалось связаться с сервером'
+  return 'Произошла ошибка'
 }
 
 export default api
