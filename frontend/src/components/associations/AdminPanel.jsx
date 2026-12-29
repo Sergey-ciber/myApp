@@ -647,8 +647,14 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
       }
     }
 
+    if (!gameDate?.trim()) {
+      setShowErrors(true)
+      setError('Укажите дату проведения')
+      return
+    }
+
     const timeLimitValue = Number(timeLimit)
-    if (timeLimit && (!Number.isFinite(timeLimitValue) || timeLimitValue <= 0)) {
+    if (!timeLimit?.toString().trim() || !Number.isFinite(timeLimitValue) || timeLimitValue <= 0) {
       setShowErrors(true)
       setError('Укажите время игры в минутах (положительное число)')
       return
@@ -659,8 +665,8 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
       const payload = {
         title: title.trim(),
         description: description.trim(),
-        gameDate: gameDate || null,
-        timeLimitMinutes: timeLimitValue || 10,
+        gameDate: gameDate.trim(),
+        timeLimitMinutes: timeLimitValue,
         difficulty: Number(difficulty) || 3,
         visibility,
         mediaUrls: mediaUrls.slice(0, 10),
@@ -1029,12 +1035,26 @@ export default function AdminPanel({ games, onReload, onPlay, currentUserId, isS
 
           <div className="field-row">
             <label className="field field--compact">
-              <span>Дата проведения</span>
-              <input type="date" value={gameDate} onChange={(event) => setGameDate(event.target.value)} />
+              <span>Дата проведения *</span>
+              <input
+                type="date"
+                value={gameDate}
+                onChange={(event) => setGameDate(event.target.value)}
+                className={showErrors && !gameDate?.trim() ? 'input-invalid' : ''}
+              />
             </label>
             <label className="field field--compact">
-              <span>Время на прохождение (мин.)</span>
-              <input type="number" min="0.1" step="any" maxLength={10} value={timeLimit} onChange={(event) => setTimeLimit(event.target.value)} placeholder="10" />
+              <span>Время на прохождение (мин.) *</span>
+              <input
+                type="number"
+                min="0.1"
+                step="any"
+                maxLength={10}
+                value={timeLimit}
+                onChange={(event) => setTimeLimit(event.target.value)}
+                placeholder="10"
+                className={showErrors && (!timeLimit?.toString().trim() || !Number.isFinite(Number(timeLimit)) || Number(timeLimit) <= 0) ? 'input-invalid' : ''}
+              />
             </label>
             <label className="field">
               <span>Сложность</span>
